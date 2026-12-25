@@ -227,3 +227,16 @@ export function calc(t){
  total.complete=!blocked;const last=rows.at(-1);
  return {cons,avg,range:cap/cons*100,safeRange:cap/cons*100*(100-t.reserve)/100,total,days,rows,warnings,last};
 }
+
+// Navigation starts at the device's current location. Keep intermediate
+// charging stops in their planned order; Google mobile browsers allow 3.
+export function gpsDestination(stop){return String(stop?.location||'').trim()||String(stop?.name||'').trim()}
+export function gpsUrls(stops){
+ const places=stops.map(gpsDestination).filter(Boolean);
+ if(!places.length)return null;
+ const destination=places.at(-1),waypoints=places.slice(0,-1),enc=encodeURIComponent;
+ return {
+  google:waypoints.length<=3?'https://www.google.com/maps/dir/?api=1&destination='+enc(destination)+'&travelmode=driving&dir_action=navigate'+(waypoints.length?'&waypoints='+enc(waypoints.join('|')):''):null,
+  apple:'https://maps.apple.com/directions?destination='+enc(destination)+'&mode=driving'+waypoints.map(point=>'&waypoint='+enc(point)).join('')
+ };
+}
