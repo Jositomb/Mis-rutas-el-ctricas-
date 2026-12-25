@@ -8,7 +8,7 @@ export const operators={
  Otro:{price:.55,credit:0}
 };
 export const catalog=[
- {name:'Repsol Ponferrada',location:'Repsol, A-6 km 390,3, Ponferrada, León, España',operator:'Repsol',power:180,source:'https://www.openchargemap.org/poi/details/274502',note:'CCS hasta 180 kW según ficha comunitaria. Confirmar acceso, potencia y tarifa en Waylet.'},
+ {name:'Repsol Ponferrada',location:'Repsol Codisoil, Avenida de los Escritores, s/n, Ponferrada, León, España',operator:'Repsol',power:50,source:'https://cargadores.org/punto/repsol-es-codisoil-s-a-zqythwsdunwjl9ryco09',note:'Repsol Codisoil: dos CCS de 50 kW registrados. Confirma disponibilidad, potencia y tarifa en Waylet antes de salir.'},
  {name:'Wenea Tordesillas',location:'Wenea Station, Calle Mijo 2, Tordesillas, Valladolid, España',operator:'Wenea',power:360,source:'https://wenea.com/carga-con-wenea/rutas-en-coche-electrico/puntos-de-carga-a6/',note:'Opción rápida junto a A-6/A-62; alternativa a Repsol de menor potencia en Tordesillas.'},
  {name:'Repsol Tordesillas',location:'Repsol Tordesillas, Valladolid, España',operator:'Repsol',power:50,source:'https://www.electromaps.com/es/puntos-carga/espana/valladolid/47100/es-repsol-tordesillas-valladolid-calle-acercas',note:'Alternativa de menor potencia; comprobar CCS exacto y acceso en Waylet.'},
  {name:'Atlante Cervera del Llano',location:'Atlante Restaurante San Fermín, A-3 km 141, Cervera del Llano, Cuenca, España',operator:'myAtlante',power:300,source:'https://www.electromaps.com/es/puntos-carga/espana/cuenca/cervera-del-llano/atlante-restaurante-san-fermin-autovia-del-este',note:'Ocho CCS de hasta 300 kW según Electromaps; parada temprana el sábado. Validar tarifa en myAtlante.'},
@@ -21,7 +21,7 @@ export const catalog=[
 catalog.push(
  {name:'IONITY Puerto Lumbreras',location:'IONITY Puerto Lumbreras, Lorca, Murcia, España',operator:'IONITY',power:350,source:'https://fuelobserver.es/puntos-recarga/murcia/lorca/ionity-puerto-lumbreras-2023002125',note:'CCS hasta 350 kW en ficha de recarga. Verificar acceso y precio. Alternativa ultrarrápida a Repsol de 50 kW.'},
  {name:'Repsol Puerto Lumbreras',location:'Repsol, Puerto Lumbreras, Murcia, España',operator:'Repsol',power:50,source:'https://www.electromaps.com/es/puntos-carga/espana/murcia/puerto-lumbreras/repsol-puerto-lumbreras-avenida-rey-juan-carlos-i',note:'Alternativa de 50 kW con información de servicio contradictoria; no depender de ella sin comprobar Waylet.'},
- {name:'Atlante Aldi Granada',location:'Aldi Granada, Granada, España',operator:'myAtlante',power:150,source:'https://www.yanubo.com/recarga/andalucia/granada/granada/atlante-aldi-granada-granada-312998',note:'Cuatro puntos, hasta 150 kW según ficha. Alternativa pública rápida en Granada; confirmar en myAtlante.'},
+ {name:'Atlante Aldi Granada',location:'Aldi Granada, Granada, España',operator:'myAtlante',power:150,source:'https://www.yanubo.com/recarga/andalucia/granada/granada/atlante-aldi-granada-granada-312998',note:'Ficha de cuatro puntos de hasta 150 kW, señalados como previstos. No dependas de ellos sin confirmar apertura en myAtlante.'},
  {name:'Atlante Aldi Córdoba',location:'Aldi Avenida El Brillante, Córdoba, España',operator:'myAtlante',power:150,source:'https://openchargemap.org/poi/details/305190',note:'Alternativa pública rápida de hasta 150 kW según Open Charge Map. Verifica el CCS y la tarifa en myAtlante.'},
  {name:'Zunder Mérida',location:'Hotel Romero, A-66 salida 630, Mérida, Badajoz, España',operator:'Zunder',power:360,source:'https://www.zunder.com/zunder-inaugura-en-merida-la-estacion-de-carga-ultrarrapida-para-vehiculos-electricos-mas-grande-de-la-a-66/',note:'16 puntos de hasta 360 kW. Confirma su estado y tarifa.'},
  {name:'Zunder Cáceres',location:'Parque Comercial Maltravieso, Cáceres, España',operator:'Zunder',power:180,source:'https://www.zunder.com/estacion-de-carga-ultra-rapida-zunder-caceres/',note:'Alternativa en la salida 555 de la A-66. Potencia de planificación provisional; comprobar en la app.'},
@@ -37,6 +37,34 @@ catalog.push(
  {name:'Repsol Béjar II',location:'Repsol CRED Béjar II, N-630 km 412, Béjar, Salamanca, España',operator:'Repsol',power:180,source:'https://fuelobserver.es/puntos-recarga/salamanca/bejar/repsol-es-cred-bejar-ii-min8ncqxlsz9ypruxpqp',note:'Una toma CCS hasta 180 kW y otra de 50 kW. Recarga en ruta antes de Salamanca para evitar cargar en el alojamiento.'},
  {name:'Repsol Salamanca Blanco Arrabal',location:'Repsol Blanco Arrabal, Carretera de Fregeneda 45, Salamanca, España',operator:'Repsol',power:50,source:'https://cargadores.org/punto/repsol-es-g-r-a-blanco-arrabal-8i9xcz0gzisd6m5swtgd',note:'CCS 50 kW. Alternativa pública en Salamanca si necesitas completar la batería antes de salir hacia Lugo.'}
 );
+// Published station coordinates, matched by exact address to preserve custom edits.
+const gpsCoordinates={
+  "Repsol Ponferrada": "42.54958,-6.60684",
+  "Wenea Tordesillas": "41.51544,-5.01842",
+  "Repsol Tordesillas": "41.5011320035,-5.0042318922",
+  "Atlante Cervera del Llano": "39.7891297889,-2.4272345069",
+  "Repsol Tébar": "39.48435,-2.15837",
+  "Repsol Albacete": "39.03281,-1.89145",
+  "Zunder La Roda": "39.21743902,-2.18616354",
+  "Zunder Albacete": "39.0295227874,-1.8881336325",
+  "B&B HOTEL Madrid Arganda": "40.30963,-3.48123",
+  "IONITY Puerto Lumbreras": "37.57572,-1.80136",
+  "Repsol Puerto Lumbreras": "37.5678737,-1.8049505",
+  "Atlante Aldi Granada": "37.2012982689,-3.6151164371",
+  "Atlante Aldi Córdoba": "37.9037295075,-4.7893922994",
+  "Zunder Mérida": "38.8598788671,-6.3640551861",
+  "Zunder Cáceres": "39.4567121344,-6.3693558092",
+  "Repsol Benavente": "41.99221,-5.64719",
+  "Repsol Campo Real": "40.33142,-3.40342",
+  "REMO DIA Arganda": "40.29418,-3.42638",
+  "Repsol Benidorm": "38.55932,-0.13479",
+  "Repsol Finestrat": "38.53870,-0.17285",
+  "Repsol Granada Zaidín": "37.16062,-3.59954",
+  "Repsol Córdoba El Arcángel": "37.87708,-4.76620",
+  "Repsol Béjar II": "40.38966,-5.75081",
+  "Repsol Salamanca Blanco Arrabal": "40.95487,-5.67464"
+};
+for(const c of catalog)c.gpsCoords=gpsCoordinates[c.name]||"";
 export const checklist=[
  'Salir con la batería prevista y neumáticos revisados.',
  'Comprobar ruta, kilómetros y posibles desvíos en el navegador.',
@@ -49,8 +77,8 @@ export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,
 export const clone=x=>JSON.parse(JSON.stringify(x));
 export function makeStop(c={},data={}){return {id:uid(),name:c.name||'Nueva parada',location:c.location||'',type:c.type||'charge',km:0,operator:c.operator||'Repsol',power:c.power||150,target:85,price:null,credit:null,avgSpeed:null,chargeLimit:null,hotelCharge:false,wait:5,nights:1,departure:'09:00',note:c.note||'',source:c.source||'',...data}}
 function baseDemo(){return {id:uid(),name:'Escapada a Benidorm',origin:'Arteixo',originLocation:'Arteixo, A Coruña, España',date:'2027-02-12',time:'10:00',capacity:73,initial:100,reserve:15,speed:120,average:92,consumption:23.5,conditions:'normal',dc:160,ac:11,efficiency:92,extra:0,dieselConsumption:6.5,dieselPrice:1.68,operators:clone(operators),checks:[],stops:[
- makeStop(catalog[0],{km:228,target:90}),
- makeStop(catalog[1],{km:205,target:90}),
+ makeStop(catalog[0],{km:214.4,target:90}),
+ makeStop(catalog[1],{km:208.2,target:90}),
  makeStop(catalog[8],{km:215,target:100,wait:0,hotelCharge:true}),
  makeStop(catalog[5],{km:229,target:88}),
  makeStop({name:'Benidorm',location:'Benidorm, Alicante, España'},{type:'destination',km:200,wait:0})
@@ -157,7 +185,15 @@ export function normalizeTrip(raw){
  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(u.departure))u.departure='09:00';
  return u;
  });
- // The last waypoint may be any type; a destination is a non-charging visit.
+ // Migrate only the original, unmodified planned station. Keep custom locations and tariffs.
+ t.stops.forEach((s,i)=>{
+  if(s.name!=='Repsol Ponferrada'||s.type!=='charge'||s.operator!=='Repsol'||s.location!=='Repsol, A-6 km 390,3, Ponferrada, León, España'||s.source!=='https://www.openchargemap.org/poi/details/274502')return;
+  const replacement=catalog[0], next=t.stops[i+1];
+  const standard=i===0&&t.origin.trim().toLowerCase()==='arteixo'&&s.km===228&&next?.location===catalog[1].location&&next.km===205;
+  const note=s.note==='CCS hasta 180 kW según ficha comunitaria. Confirmar acceso, potencia y tarifa en Waylet.'?'':s.note;
+  Object.assign(s,{location:replacement.location,power:replacement.power,source:replacement.source,note:replacement.note+(standard?'':' Revisa las distancias al nuevo punto.')+(note?' Nota anterior: '+note:'')});
+  if(standard){s.km=214.4;next.km=208.2}
+ });
  return t;
 }
 export function effectiveConsumption(t){const factors={normal:1,frio:1.12,lluvia:1.18,favorable:.93};return t.consumption*(.55+.45*(t.speed/120)**2)*(factors[t.conditions]||1)}
@@ -231,12 +267,19 @@ export function calc(t){
 // Navigation starts at the device's current location. Keep intermediate
 // charging stops in their planned order; Google mobile browsers allow 3.
 export function gpsDestination(stop){return String(stop?.location||'').trim()||String(stop?.name||'').trim()}
+export function gpsGoogleDestination(stop){
+ const address=gpsDestination(stop);
+ const known=catalog.find(c=>c.location.trim().toLowerCase()===address.toLowerCase());
+ return known?.gpsCoords||address;
+}
 export function gpsUrls(stops){
- const places=stops.map(gpsDestination).filter(Boolean);
+ const valid=stops.filter(s=>gpsDestination(s));
+ const places=valid.map(gpsDestination),googlePlaces=valid.map(gpsGoogleDestination);
  if(!places.length)return null;
  const destination=places.at(-1),waypoints=places.slice(0,-1),enc=encodeURIComponent;
+ const googleDestination=googlePlaces.at(-1),googleWaypoints=googlePlaces.slice(0,-1);
  return {
-  google:waypoints.length<=3?'https://www.google.com/maps/dir/?api=1&destination='+enc(destination)+'&travelmode=driving&dir_action=navigate'+(waypoints.length?'&waypoints='+enc(waypoints.join('|')):''):null,
+  google:googleWaypoints.length<=3?'https://www.google.com/maps/dir/?api=1&destination='+enc(googleDestination)+'&travelmode=driving&dir_action=navigate'+(googleWaypoints.length?'&waypoints='+enc(googleWaypoints.join('|')):''):null,
   apple:'https://maps.apple.com/directions?destination='+enc(destination)+'&mode=driving'+waypoints.map(point=>'&waypoint='+enc(point)).join('')
  };
 }
