@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122e37"><meta name="description" content="Planificador personal de viajes eléctricos, recargas, costes y batería.">
+<title>Mi Ruta Eléctrica</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="topinner"><a class="brand" href="#" aria-label="Mi Ruta Eléctrica, inicio"><span class="brandmark">ϟ</span><span>Mi Ruta <strong>Eléctrica</strong></span></a><span id="save-status" class="save-status">✓ Guardado en este dispositivo</span><button class="btn topbutton" id="trips-btn">Mis viajes <span>⌄</span></button></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div id="hero-date" class="eyebrow"></div><h1 id="hero-title"></h1><p id="hero-desc"></p><div class="hero-actions"><button class="btn primary" id="edit-route">Editar viaje</button><button class="btn ghost" id="map-route">Abrir ruta en Maps</button></div></div><div class="hero-side"><div class="hero-total-label">Coste estimado tras saldo</div><strong id="hero-total">—</strong><small id="hero-pay"></small></div></section>
+<section class="metrics" id="metrics" aria-label="Resumen del viaje"></section>
+<div id="warnings" role="status"></div>
+<nav class="simple-nav" aria-label="Apartados"><button data-tab="quick" aria-selected="true"><span aria-hidden="true">⌖</span> Viaje</button><button data-tab="cost" aria-selected="false"><span aria-hidden="true">€</span> Gastos</button><button data-tab="settings" aria-selected="false"><span aria-hidden="true">⚙</span> Ajustes</button></nav>
+<section class="content" id="trip-section">
+<div class="content-head" id="route-toolbar"><div><h2>Etapas del viaje</h2><p class="section-hint">Toca una etapa para ver las paradas y recargas.</p></div><button class="btn outline" id="add-stop">＋ Añadir parada</button></div>
+<section id="view"></section>
+<div id="route-extras"><details class="panel more-tools"><summary>Más opciones</summary><div class="bottom-actions"><button class="btn outline" id="catalog-btn">Buscar en catálogo de cargadores</button><button class="btn outline" id="detail-btn">Ver detalle completo</button><button class="btn outline" id="print-btn">Imprimir viaje</button></div></details><details class="panel checks"><summary>Antes de salir <span id="checkcount" class="small-muted"></span></summary><div id="checklist"></div></details></div>
+</section>
+<section class="settings" id="settings-panel" hidden>
+<div class="content-head"><div><h2>Ajustes del viaje</h2><p class="section-hint">Cambia lo que necesites. Los cálculos se actualizan automáticamente.</p></div><button class="btn mainbtn" data-tab="quick">Ver viaje</button></div>
+<div class="setting-fields" id="settings"></div>
+</section>
+<details class="panel methodology"><summary>Acerca de las estimaciones</summary><p>Los kilómetros y las tarifas de cada parada son editables y deben verificarse antes de viajar. No se incluyen kilómetros turísticos durante las estancias. No se consultan rutas GPS, disponibilidad, temperaturas ni precios en directo. El consumo base corresponde a 120 km/h; se ajusta orientativamente por velocidad y condiciones. La conducción usa una velocidad media configurable (% de crucero), sin tráfico. Las recargas rápidas tienen una curva simplificada que reduce la potencia a mayor batería, más un margen de 5 min. El plan prioriza cargadores públicos Repsol, con myAtlante u otros como alternativa en las rutas de ejemplo. Los alojamientos no cargan por defecto; si activas una carga en hotel, se limita por las horas disponibles y la potencia AC del coche. Los kilómetros entre cargador y alojamiento son estimaciones editables. Los kWh facturados incluyen las pérdidas configuradas. El saldo Waylet no reduce el pago inmediato. Las primeras cargas en casa y el alojamiento no se incluyen salvo que los añadas como coste adicional. Si un tramo supera la batería disponible, lo marcamos como inviable y no simulamos una recarga como si hubieras llegado.</p><p><strong>Fuentes de las paradas iniciales:</strong> las fichas junto a cada estación en el detalle y el catálogo. Las distancias son orientativas y las tarifas no garantizan precios de febrero de 2027.</p></details>
+<footer>Mi Ruta Eléctrica · Planificación orientativa, no navegación en tiempo real.</footer>
+</main>
+<dialog id="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
