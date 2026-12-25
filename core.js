@@ -65,6 +65,90 @@ const gpsCoordinates={
   "Repsol Salamanca Blanco Arrabal": "40.95487,-5.67464"
 };
 for(const c of catalog)c.gpsCoords=gpsCoordinates[c.name]||"";
+// Additional alternatives, not inserted into saved trips.
+catalog.push(...[
+  {
+    "name": "Repsol Ponferrada Montearenas",
+    "location": "Repsol Montearenas, Ponferrada, León, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "42.55087,-6.57621",
+    "source": "https://cargadores.org/punto/repsol-es-carburantes-montearenas-s-l-cc16pulj2prcmslygan4",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Ponferrada Asturias",
+    "location": "Repsol, Avenida Asturias 137, Ponferrada, León, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "42.56529,-6.60574",
+    "source": "https://cargadores.org/punto/repsol-es-santiago-del-orbigo-s-l-cvcxlqwsq3qzavcnkofn",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Trabadelo",
+    "location": "Repsol, N-6 km 414,5, Trabadelo, León, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "42.64649,-6.87685",
+    "source": "https://cargadores.org/punto/repsol-es-carburantes-de-ponferrada-s-l-izinf9swkqfakepewazp",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "TotalEnergies Astorga",
+    "location": "Café El Maragato, carretera Madrid-Coruña km 326, Astorga, León, España",
+    "operator": "Otro",
+    "power": 100,
+    "gpsCoords": "42.46512,-6.07352",
+    "source": "https://cargadores.org/punto/totalenergies-cafe-rest-el-maragato-x2hq1qhrtvswm1nt5sd1",
+    "note": "CCS 100 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en la aplicación del operador."
+  },
+  {
+    "name": "Repsol Granada Los Vergeles",
+    "location": "Repsol, Calle de la Sultana 9, Granada, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "37.15084,-3.59238",
+    "source": "https://cargadores.org/punto/repsol-es-cred-los-vergeles-ltirhnz7ik8ynodpy1fx",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Granada Atlantic Romero",
+    "location": "Repsol, Avenida de Andalucía 116, Granada, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "37.19817,-3.63778",
+    "source": "https://cargadores.org/punto/repsol-es-atlantic-romero-re5wj0aqcvlteeb3li9u",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Guadix Santa Ana",
+    "location": "Repsol, Avenida Medina Olmos 50, Guadix, Granada, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "37.29819,-3.12939",
+    "source": "https://cargadores.org/punto/repsol-es-santa-ana-bfj54om4pio89y84hzrw",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Caniles El Pilar",
+    "location": "Repsol, C-323 111, Caniles, Granada, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "37.45203,-2.73373",
+    "source": "https://cargadores.org/punto/repsol-es-gasoleos-el-pilar-i68m21qucdqe5sp0oir7",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  },
+  {
+    "name": "Repsol Lugo Lence Torres",
+    "location": "Repsol, Avenida Benigno Rivera 50, Lugo, España",
+    "operator": "Repsol",
+    "power": 50,
+    "gpsCoords": "43.03935,-7.57320",
+    "source": "https://cargadores.org/punto/repsol-es-lence-torres-s-l-2-xj1jbjsmwlksflazuegy",
+    "note": "CCS 50 kW declarado al registro de la DGT. Comprueba el acceso, la disponibilidad y el precio en Waylet."
+  }
+]);
 export const checklist=[
  'Salir con la batería prevista y neumáticos revisados.',
  'Comprobar ruta, kilómetros y posibles desvíos en el navegador.',
@@ -282,4 +366,108 @@ export function gpsUrls(stops){
   google:googleWaypoints.length<=3?'https://www.google.com/maps/dir/?api=1&destination='+enc(googleDestination)+'&travelmode=driving&dir_action=navigate'+(googleWaypoints.length?'&waypoints='+enc(googleWaypoints.join('|')):''):null,
   apple:'https://maps.apple.com/directions?destination='+enc(destination)+'&mode=driving'+waypoints.map(point=>'&waypoint='+enc(point)).join('')
  };
+}
+
+// Smart editing: offline distance estimates from published station coordinates.
+// Existing distances remain authoritative until the user accepts a proposed edit.
+const cities={
+ 'arteixo':[43.3045,-8.5123], 'benidorm':[38.5411,-0.1225],
+ 'granada':[37.1773,-3.5986], 'córdoba':[37.8882,-4.7794],
+ 'salamanca':[40.9701,-5.6635], 'lugo':[43.0121,-7.5559],
+ 'madrid':[40.4168,-3.7038], 'arganda del rey':[40.3008,-3.4381]
+};
+export function pointCoords(s){
+ const a=gpsGoogleDestination(s), match=a.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(match){const p=match.slice(1).map(Number);return Math.abs(p[0])<=90&&Math.abs(p[1])<=180?p:null}
+ const city=String(s?.name||'').trim().toLowerCase(), text=a.toLowerCase();
+ return cities[city]&&(text===city||text.startsWith(city+',')||!s.location)?cities[city]:null;
+}
+export function geoKm(a,b){
+ if(!a||!b)return null;
+ const rad=Math.PI/180,dlat=(b[0]-a[0])*rad,dlon=(b[1]-a[1])*rad;
+ return 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.sin(dlat/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dlon/2)**2)));
+}
+const roundKm=n=>Math.round(Math.max(0,n)*10)/10;
+const ratio=(km,d)=>d>0.5?Math.max(1.05,Math.min(3,km/d)):1.25;
+function estimateDistance(a,b,newA,newB,base){
+ const old=geoKm(a,b), now=geoKm(newA,newB);
+ return now===null||old===null?null:roundKm(Math.max(now,base+(now-old)*ratio(base,old)));
+}
+export function chargeAlternatives(t,index,mode='replace'){
+ const old=t.stops[index], prev=t.stops[index-1]||{name:t.origin,location:t.originLocation}, next=mode==='replace'?t.stops[index+1]:old;
+ const a=pointCoords(prev), b=pointCoords(next), c=pointCoords(old);
+ const plannedKm=mode==='replace'?old?.km:next?.km;
+ if(plannedKm===undefined)return [];
+ const baseline=calc(t);
+ const prevRow=baseline.rows[index-1], departure=prevRow?prevRow.leave:t.initial;
+ const result=[];
+ for(const station of catalog){
+  if(station.type==='hotel'||/señalados como previstos|no depender de ella sin comprobar/i.test(station.note))continue;
+  if(t.stops.some((s,j)=>s.location===station.location&&(mode!=='replace'||index!==j)))continue;
+  if(mode==='replace'&&station.location===old?.location)continue;
+  const p=pointCoords(station);if(!p)continue;
+  let km=null,nextKm=null, proximity=Infinity, detour=Infinity;
+  if(mode==='replace'){
+   if(!c||!a||(next&&!b))continue;
+   proximity=geoKm(c,p);
+   if(proximity>115)continue;
+   km=estimateDistance(a,c,a,p,old.km);
+   nextKm=next?estimateDistance(c,b,p,b,next.km):null;
+   detour=km+(nextKm??0)-old.km-(next?.km??0);
+  }else{
+   if(!a||!b||!next)continue;
+   const ab=geoKm(a,b),ap=geoKm(a,p),pb=geoKm(p,b);
+   proximity=mode==='near'?pb:Math.max(0,ap+pb-ab);
+   if(mode==='near'?pb>30:proximity>Math.max(18,ab*.24)||ap>ab*1.12+9||pb>ab*1.12+9)continue;
+   const factor=ratio(next.km,ab), whole=Math.max(next.km,ap+pb,(ap+pb)*factor);
+   if(ap+pb===0){km=0;nextKm=roundKm(next.km)}
+   else {km=roundKm(whole*ap/(ap+pb));nextKm=roundKm(whole-km)}
+   detour=km+nextKm-next.km;
+  }
+  if(km===null||km>1500||(next&&nextKm===null))continue;
+  const target=Math.min(100,Math.max(mode==='replace'?Math.max(80,old.target||0):85,Math.ceil((nextKm??0)*effectiveConsumption(t)/t.capacity+t.reserve)));
+  const stop=makeStop(station,{id:mode==='replace'?old.id:uid(),km,target,nearLodging:mode==='near'||(mode==='replace'&&old.nearLodging===true)});
+  if(mode==='replace'){stop.wait=old.wait;stop.avgSpeed=old.avgSpeed}
+  const candidate=applyChargeChange(t,index,mode,stop,nextKm);
+  const r=calc(candidate), row=r.rows[index], following=r.rows[index+1];
+  const safe=row.canReach&&row.arrival>=t.reserve&&(following?!(!following.canReach||following.arrival<t.reserve):true);
+  const canReach=departure!==null&&row.canReach;
+  result.push({station,stop,km,nextKm,proximity,detour,row,following,complete:r.total.complete,min:r.total.min,safe,canReach,total:r.total});
+ }
+ // Prefer a usable battery margin, then Repsol / myAtlante, then short detour.
+ const priority=s=>s.operator==='Repsol'?0:s.operator==='myAtlante'?1:2;
+ return result.sort((x,y)=>Number(y.safe)-Number(x.safe)||Number(y.canReach)-Number(x.canReach)||priority(x.station)-priority(y.station)||Math.abs(x.detour)-Math.abs(y.detour)||x.proximity-y.proximity);
+}
+export function applyChargeChange(t,index,mode,stop,nextKm){
+ const n=clone(t), nextIndex=mode==='replace'?index+1:index;
+ if(n.stops[nextIndex]&&Number.isFinite(nextKm))n.stops[nextIndex].km=nextKm;
+ if(mode==='replace'){n.stops[index]=clone(stop);const h=n.stops[index+1];if(stop.nearLodging&&h?.type==='hotel'&&/^Solo alojamiento|^Alojamiento sin recarga/i.test(h.note||''))h.note=h.hotelCharge?'Carga en alojamiento activada; confirma la disponibilidad.':'Solo alojamiento, sin recarga. Verifica el punto público anterior '+stop.name+' y las distancias.';}
+ else{
+  if(mode==='near'&&n.stops[index]?.type==='hotel'){
+   Object.assign(n.stops[index],{hotelCharge:false,target:0,chargeLimit:null,price:null,credit:null,note:'Solo alojamiento, sin recarga. Punto público previo: '+stop.name+'. Comprueba la distancia y disponibilidad.'});
+  }
+  n.stops.splice(index,0,clone(stop));
+ }
+ return n;
+}
+export function setHotelCharge(t,id,{enabled,target=100,power=11,price=null,skipPublic=false}={}){
+ const n=clone(t);let i=n.stops.findIndex(s=>s.id===id&&s.type==='hotel');
+ if(i<0)return n;
+ const h=n.stops[i];
+ if(enabled&&skipPublic&&i>0&&n.stops[i-1].type==='charge'&&n.stops[i-1].nearLodging){
+  const prev=n.stops[i-1], from=n.stops[i-2]||{name:n.origin,location:n.originLocation}, a=pointCoords(from),b=pointCoords(prev),c=pointCoords(h);
+  const direct=geoKm(a,c),old=geoKm(a,b);
+  h.km=direct!==null&&old!==null?roundKm(Math.max(direct,prev.km+(direct-old)*ratio(prev.km,old))):roundKm(prev.km+h.km);
+  h.avgSpeed=prev.avgSpeed??null;
+  n.stops.splice(i-1,1);
+ }
+ Object.assign(h,{hotelCharge:!!enabled,target:enabled?clamp(target,0,100):0,operator:'Hotel',power:clamp(power,1,22),price:enabled?price:null,credit:null,chargeLimit:null,wait:0});
+ // Do not leave an obsolete auto-generated note about public charging.
+ if(/^(Solo alojamiento|Alojamiento sin recarga)/i.test(h.note||''))h.note=enabled?'Carga en alojamiento elegida. Confirma la toma, potencia, tarifa y acceso antes de viajar.':'Alojamiento sin recarga. Verifica los cargadores públicos y el margen.';
+ return n;
+}
+export function removeStop(t,index){
+ const n=clone(t);if(n.stops.length<=1||index<0||index>=n.stops.length)return n;
+ if(n.stops[index+1])n.stops[index+1].km=roundKm(n.stops[index+1].km+n.stops[index].km);
+ n.stops.splice(index,1);return n;
 }
